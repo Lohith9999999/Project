@@ -18,13 +18,8 @@ app=Flask(__name__)
 #     model=pickle.load(f)
 @app.route("/hello",methods=['GET'])
 def hello():
-    # ds={
-    #     'a':10,
-    #     "b":20
-    # }
-    # data=request.get_json(ds)
-    # return data
     return "hello"
+
 @app.route('/predict',methods=['POST'])
 def predict():
 
