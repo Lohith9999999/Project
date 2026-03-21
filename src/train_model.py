@@ -33,6 +33,7 @@ import mlflow
 import mlflow.sklearn
 import pandas as pd
 import joblib
+import os
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 
@@ -51,6 +52,17 @@ y = df["DRP_flag"]
 
 model = RandomForestClassifier()
 
+import os
+import mlflow
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MLRUNS_PATH = os.path.join(BASE_DIR, "src", "mlruns")
+
+mlflow.set_tracking_uri(f"file:{MLRUNS_PATH}")
+
+# mlflow.set_tracking_uri("file:./src/mlruns")
+
+
 mlflow.set_experiment("DRP_Model")
 
 with mlflow.start_run():
@@ -68,5 +80,4 @@ with mlflow.start_run():
         artifact_path="model",
         registered_model_name="DRP_Risk_Model"
     )
-
-    joblib.dump(model, "../models/model.pkl")
+    # joblib.dump(model, "../models/model.pkl")

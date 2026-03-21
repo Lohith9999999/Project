@@ -2,8 +2,13 @@ FROM python:3.9
 
 WORKDIR /app
 
+# ✅ Copy requirements FIRST
+COPY requirements.txt .
+
+# ✅ Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ✅ Then copy rest of code
 COPY . .
 
-RUN pip install -r requirements.txt
-
-CMD ["python","app/app.py"]
+CMD ["python", "app/app.py"]

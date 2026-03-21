@@ -59,10 +59,21 @@
 from flask import Flask, request, jsonify
 import pandas as pd
 import mlflow.pyfunc
+import os
 
 # MODEL_URI = "file:///D:/Project/src/mlruns/1/models/m-1e7c481ba439487cbcf68de52efa9"
 
-MODEL_URI = "file:///D:/Project/src/mlruns/1/models/m-9925d168554f4952bf2908e0b28def7b/artifacts"
+# MODEL_URI = "file:///D:/Project/src/mlruns/1/models/m-9925d168554f4952bf2908e0b28def7b/artifacts"
+# mlflow.set_tracking_uri("file:./src/src/mlruns")
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MLRUNS_PATH = os.path.join(BASE_DIR, "src", "mlruns")
+
+mlflow.set_tracking_uri(f"file:{MLRUNS_PATH}")
+
+MODEL_URI = "models:/DRP_Risk_Model/1"
+
+# MODEL_URI = "models:/DRP_Risk_Model/0"
 
 model = mlflow.pyfunc.load_model(MODEL_URI)
 
