@@ -8,7 +8,15 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 
 # load dataset
-df = pd.read_csv("../data/processed/processed_data.csv")
+# df = pd.read_csv("../data/processed/processed_data.csv")
+
+import os
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+data_path = os.path.join(BASE_DIR, "data", "processed", "processed_data.csv")
+
+df = pd.read_csv(data_path)
 
 final_features = [
 'MAX_DPD','AVG_DPD','MISSED_EMI_COUNT','MAX_MISSED_STREAK',
