@@ -11,7 +11,14 @@ mlflow.set_tracking_uri(f"file:{MLRUNS_PATH}")
 
 MODEL_URI = "models:/DRP_Risk_Model/1"
 
-model = mlflow.pyfunc.load_model(MODEL_URI)
+# model = mlflow.pyfunc.load_model(MODEL_URI)
+model = None
+
+def load_model():
+    global model
+    if model is None:
+        model = mlflow.pyfunc.load_model(MODEL_URI)
+    return model
 
 app = Flask(__name__)
 
@@ -20,8 +27,9 @@ def predict():
 
     data = request.json
     df = pd.DataFrame([data])
+    loaded_model = load_model()  
 
-    prediction = model.predict(df)[0]
+    prediction = loaded_model.predict(df)[0]
 
     return jsonify({"prediction": int(prediction)})
 
