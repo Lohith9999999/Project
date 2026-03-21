@@ -2,20 +2,41 @@ name: DRP ML Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
-  train-model:
+
+  build:
 
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.9
 
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
 
-      - name: Train Model
+      - name: Run tests
+        run: |
+          pytest
+
+      - name: Train model
         run: |
           python src/train_model.py
+
+      - name: Build Docker image
+        run: |
+          docker build -t drp-api .
+
+      - name: Deploy container
+        run: |
+          docker run -d -p 8000:8000 drp-api
