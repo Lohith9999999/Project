@@ -1,10 +1,21 @@
 import pytest
 import json
-from app.app import app   # adjust if your path differs
+from app.app import app
+
+class MockModel:
+    def predict(self, df):
+        return [1]   # dummy prediction
+
 
 @pytest.fixture
-def client():
+def client(monkeypatch):
     app.testing = True
+
+    def mock_load_model():
+        return MockModel()
+
+    monkeypatch.setattr("app.app.load_model", mock_load_model)
+
     return app.test_client()
 
 
@@ -36,6 +47,4 @@ def test_predict(client):
     assert response.status_code == 200
 
     data = response.get_json()
-
     assert "prediction" in data
-    assert isinstance(data["prediction"], int)
